@@ -1,0 +1,13 @@
+[project]
+name = "naive-bayes-python"
+version = "0.1.0"
+description = "A naive bayes python project using Scikit-Learn and Scrapy"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "nltk>=3.9.4",
+    "pandas>=3.0.3",
+    "scikit-learn>=1.8.0",
+    "python-dotenv",
+]
+
