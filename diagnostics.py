@@ -43,11 +43,49 @@ def run_diagnostics(csv_path: str):
     # 3. Manual Inference Tester
     print("\n3. Testing specific phrases (Inference):")
     test_phrases = [
-        "Trump recebe Lula na casa branca",
-        "Trump declara guerra ao Irã",
-        "Trump desiste: EUA não vai conseguir pegar o Urânio",
-        "Trump anuncia taxas"
-    ]
+
+    # ===== FAKE NEWS =====
+    "Tomar chá de boldo cura COVID-19",
+    "Florais eliminam o coronavírus em 24 horas",
+    "Alho cru impede infecção por COVID-19",
+    "Vacina da COVID altera o DNA humano",
+    "Beber água quente mata o coronavírus",
+    "Máscaras causam intoxicação por gás carbônico",
+    "COVID-19 foi criada em laboratório para controle populacional",
+    "Vitamina C cura todos os casos de coronavírus",
+    "5G espalha COVID-19 pelas cidades",
+    "Inalar vapor com limão elimina o vírus",
+    "Tomar ivermectina evita qualquer infecção por COVID-19",
+    "Jovens são totalmente imunes ao coronavírus",
+    "Coronavirus desaparece no calor do verão",
+    "Prender a respiração por 10 segundos detecta COVID-19",
+    "Coca-Cola combate o coronavírus",
+
+    # ===== NOTÍCIAS REAIS =====
+    "10 pessoas morrem de COVID-19 em hospital de São Paulo",
+    "OMS declara pandemia de COVID-19 em 2020",
+    "Hospitais registram aumento de internações por coronavírus",
+    "Vacinas contra COVID-19 começam testes clínicos",
+    "Uso de máscaras é recomendado para reduzir transmissão",
+    "Brasil registra novos casos de COVID-19 em 2020",
+    "Pesquisadores estudam eficácia de vacinas contra coronavírus",
+    "Pacientes com COVID-19 ocupam leitos de UTI",
+    "Autoridades recomendam distanciamento social durante pandemia",
+    "COVID-19 provoca impactos econômicos no mundo inteiro",
+    "Casos de coronavírus aumentam em várias capitais brasileiras",
+    "Cientistas analisam variantes do coronavírus",
+    "Pandemia de COVID-19 afeta escolas e universidades",
+    "Profissionais da saúde enfrentam sobrecarga durante pandemia",
+    "Vacinação reduz casos graves de COVID-19",
+
+    # ===== NEUTRAS / AMBÍGUAS =====
+    "Coronavírus preocupa autoridades de saúde",
+    "Pessoas buscam tratamentos alternativos para COVID-19",
+    "Especialistas discutem medidas contra pandemia",
+    "Novas pesquisas sobre coronavírus são divulgadas",
+    "Redes sociais espalham informações sobre COVID-19"
+
+]
     
     for phrase in test_phrases:
         cleaned = clean_text(phrase)

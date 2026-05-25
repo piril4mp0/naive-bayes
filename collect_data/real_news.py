@@ -1,56 +1,90 @@
 import requests
-from bs4 import BeautifulSoup
 import pandas as pd
+import time
 
-def scrape_cnn_trump(max_results: int = 150, target_year: str = "2025") -> pd.DataFrame:
-    """Scrapes real news titles about Trump from CNN Brasil filtered by year."""
-    base_url = "https://www.cnnbrasil.com.br/tudo-sobre/donald-trump/"
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+def scrape_g1_covid(max_results: int = 360) -> pd.DataFrame:
+    """Scrapes real news descriptions about COVID-19 from G1 Search POST API using relevancy query."""
+    url = "https://busca.globo.com/v1/search"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+        "Accept": "*/*",
+        "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Content-Type": "application/json",
+        "Referer": "https://g1.globo.com/",
+        "X-Tenant-Id": "g1",
+        "X-Must-Thumborize": "true",
+        "X-Track-Urls": "true",
+        "Origin": "https://g1.globo.com",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "Connection": "keep-alive",
+        "TE": "trailers"
+    }
     
     titles = []
-    page = 1
+    offset = 0
+    batch_size = 30
     
-    print(f"Scraping real news from CNN Brasil for year {target_year}...")
+    print(f"Scraping real news descriptions from G1 Search API (COVID-19, 2020, Relevancy)...")
+    
     while len(titles) < max_results:
-        url = f"{base_url}pagina/{page}/" if page > 1 else base_url
+        payload = [
+            {
+                "search_profile": "sp_g1_globo_com",
+                "query": "g1.info_query_relevancy",
+                "params": {
+                    "q": "COVID-19",
+                    "from": offset,
+                    "size": batch_size,
+                    "fromDate": "2020-01-01T03:00:00.000Z",
+                    "toDate": "2020-12-31T02:59:59.999Z"
+                }
+            }
+        ]
+        
         try:
-            res = requests.get(url, headers=headers, timeout=10)
-            if res.status_code != 200:
+            print(f"Fetching G1 results from offset {offset}...")
+            response = requests.post(url, headers=headers, json=payload, timeout=15)
+            if response.status_code != 200:
+                print(f"Error at offset {offset} (Status: {response.status_code})")
                 break
                 
-            soup = BeautifulSoup(res.text, 'html.parser')
-            # Each news item is usually inside an 'li' or 'figure' containing both 'h2' and 'time'
-            articles = soup.find_all(['li', 'figure'])
-            
-            found_in_page = 0
-            for article in articles:
-                h2 = article.find('h2')
-                time_tag = article.find('time')
-                
-                if h2 and time_tag:
-                    title = h2.text.strip()
-                    # Check if the date contains the target year (e.g., "22/05/2025")
-                    date_text = time_tag.text.strip()
-                    
-                    if target_year in date_text:
-                        if not any(t["news_title"] == title for t in titles):
-                            titles.append({"news_title": title, "isReal": True})
-                            found_in_page += 1
-                            if len(titles) >= max_results:
-                                break
-                    # If we find years older than target, we might want to stop, 
-                    # but pages aren't always strictly sorted across all categories
-            
-            # If a page has NO articles from the target year and we are deep in pagination, 
-            # it might be time to stop.
-            if page > 5 and found_in_page == 0:
-                print(f"No more articles found for {target_year} on page {page}. Stopping.")
+            data = response.json()
+            if not isinstance(data, list) or not data:
                 break
                 
-            page += 1
+            hits = data[0].get('result', {}).get('hits', {}).get('hits', [])
+            if not hits:
+                print(f"No more hits at offset {offset}.")
+                break
+                
+            for hit in hits:
+                source = hit.get('_source', {})
+                # Grabbing JUST the description as requested
+                description = source.get('description', '').strip()
+                
+                # Filter out low-quality descriptions
+                desc_lower = description.lower()
+                if not description: continue
+                if len(description) < 30: continue # Too short to be meaningful
+                if "saiba mais" in desc_lower: continue
+                if "g1.com" in desc_lower or "globo.com" in desc_lower: continue
+                if "g1.globo" in desc_lower: continue
+                if description.startswith("De acordo com"): # Often video metadata
+                    if len(description) < 60: continue
+                
+                if not any(t["news_title"] == description for t in titles):
+                    titles.append({"news_title": description, "isReal": True})
+                    if len(titles) >= max_results:
+                        break
+            
+            offset += batch_size
+            time.sleep(0.5)
+            
         except Exception as e:
-            print(f"Error scraping CNN page {page}: {e}")
+            print(f"Error scraping G1 Search API: {e}")
             break
             
-    print(f"Collected {len(titles)} real news titles for {target_year}.")
+    print(f"Collected {len(titles)} real news descriptions from G1 Search API.")
     return pd.DataFrame(titles)

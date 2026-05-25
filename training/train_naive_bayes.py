@@ -21,15 +21,16 @@ def clean_text(text: str) -> str:
     text = re.sub(r'^falso:?\s*', '', text)
     text = re.sub(r'^não:?\s*', '', text)
     
+    
     # 2. Remove specific noise words globally
     text = re.sub(r'\bnão\b', '', text)
     text = re.sub(r'\bé falso\b', '', text)
     text = re.sub(r'\bsão falsos\b', '', text)
     text = re.sub(r'\bfalso\b', '', text)
+    text = re.sub(r'\b24 horas\b', '', text)
     
     # 3. Standard cleaning
     text = re.sub(r'[^\w\s]', '', text) # Remove punctuation
-    text = re.sub(r'\d+', '', text) # Remove numbers
     return text.strip()
 
 def train_model(csv_path: str) -> None:

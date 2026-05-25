@@ -1,21 +1,22 @@
 import pandas as pd
 from pathlib import Path
 from collect_data.fake_news import scrape_aosfatos
-from collect_data.real_news import scrape_cnn_trump
+from collect_data.real_news import scrape_g1_covid
 from training.train_naive_bayes import train_model, clean_text
 
 def main():
     # 1. Collect Data
     print("--- Starting Data Collection ---")
-    year = 2026
-    term = "Trump"
+    year = 2020
+    term = "COVID-19"
+    
     # Fake News
-    fake_url = f"https://www.aosfatos.org/noticias/?q={term}&ano={year}&page=1"
-    df_fake = scrape_aosfatos(fake_url, pages=18)
-    print(f"Collected {len(df_fake)} fake news records.")
+    df_fake = scrape_aosfatos(query=term, year=year, pages=30)
+    print(f"Collected {len(df_fake)} fake news records for {year}.")
     
     # Real News
-    df_real = scrape_cnn_trump(max_results=150)
+    df_real = scrape_g1_covid(max_results=360)
+    print(f"Collected {len(df_real)} real news records.")
     
     # Merge and Deduplicate
     df_combined = pd.concat([df_fake, df_real], ignore_index=True)
