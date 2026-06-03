@@ -15,7 +15,7 @@ def main():
     print(f"Collected {len(df_fake)} fake news records for {year}.")
     
     # Real News
-    df_real = scrape_g1_covid(max_results=360)
+    df_real = scrape_g1_covid(max_results=200)
     print(f"Collected {len(df_real)} real news records.")
     
     # Merge and Deduplicate

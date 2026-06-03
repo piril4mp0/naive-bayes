@@ -44,7 +44,7 @@ def run_diagnostics(csv_path: str):
     print("\n3. Testing specific phrases (Inference):")
     test_phrases = [
 
-    # ===== FAKE NEWS =====
+         # ===== FAKE NEWS =====
     "Tomar chá de boldo cura COVID-19",
     "Florais eliminam o coronavírus em 24 horas",
     "Alho cru impede infecção por COVID-19",
@@ -61,31 +61,42 @@ def run_diagnostics(csv_path: str):
     "Prender a respiração por 10 segundos detecta COVID-19",
     "Coca-Cola combate o coronavírus",
 
-    # ===== NOTÍCIAS REAIS =====
-    "10 pessoas morrem de COVID-19 em hospital de São Paulo",
-    "OMS declara pandemia de COVID-19 em 2020",
-    "Hospitais registram aumento de internações por coronavírus",
-    "Vacinas contra COVID-19 começam testes clínicos",
-    "Uso de máscaras é recomendado para reduzir transmissão",
-    "Brasil registra novos casos de COVID-19 em 2020",
-    "Pesquisadores estudam eficácia de vacinas contra coronavírus",
-    "Pacientes com COVID-19 ocupam leitos de UTI",
-    "Autoridades recomendam distanciamento social durante pandemia",
-    "COVID-19 provoca impactos econômicos no mundo inteiro",
-    "Casos de coronavírus aumentam em várias capitais brasileiras",
-    "Cientistas analisam variantes do coronavírus",
-    "Pandemia de COVID-19 afeta escolas e universidades",
-    "Profissionais da saúde enfrentam sobrecarga durante pandemia",
-    "Vacinação reduz casos graves de COVID-19",
+        # ===== NOTÍCIAS REAIS =====
+        "Hospital registra aumento de internações por COVID-19",
+        "Pesquisadores estudam novas variantes do coronavírus",
+        "Vacinação reduz casos graves de COVID-19",
+        "Secretaria de saúde confirma novos casos da doença",
+        "Pacientes com COVID-19 permanecem internados em UTI",
+        "Autoridades reforçam campanha de vacinação contra COVID-19",
+        "Cientistas analisam eficácia das vacinas disponíveis",
+        "Município amplia atendimento para pacientes com sintomas respiratórios",
+        "Profissionais da saúde seguem monitorando casos de coronavírus",
+        "Estudo aponta redução da mortalidade entre vacinados",
+        "Novos boletins mostram queda no número de internações",
+        "COVID-19 continua sendo monitorada pelas autoridades sanitárias",
+        "Pesquisa avalia efeitos da COVID longa em pacientes recuperados",
+        "Escolas mantêm protocolos de higiene durante surtos respiratórios",
+        "Especialistas recomendam vacinação para grupos de risco",
+        "Hospital abre novos leitos para tratamento de pacientes",
+        "Campanha de imunização alcança milhares de pessoas no estado",
+        "Laboratório divulga resultados de estudo sobre coronavírus",
+        "Equipes de vigilância acompanham avanço de variantes da doença",
+        "Secretaria divulga boletim epidemiológico atualizado",
 
-    # ===== NEUTRAS / AMBÍGUAS =====
-    "Coronavírus preocupa autoridades de saúde",
-    "Pessoas buscam tratamentos alternativos para COVID-19",
-    "Especialistas discutem medidas contra pandemia",
-    "Novas pesquisas sobre coronavírus são divulgadas",
-    "Redes sociais espalham informações sobre COVID-19"
+        # ===== NEUTRAS / AMBÍGUAS =====
+        "Coronavírus preocupa autoridades de saúde",
+        "População busca informações sobre vacinação e prevenção",
+        "Especialistas discutem novas estratégias contra a COVID-19",
+        "Pesquisa investiga possíveis tratamentos para coronavírus",
+        "Autoridades acompanham situação epidemiológica da região",
+        "Novos estudos sobre COVID-19 são publicados nesta semana",
+        "Cientistas avaliam impactos da pandemia na saúde pública",
+        "Redes sociais aumentam circulação de notícias sobre coronavírus",
+        "Município realiza campanha de conscientização sobre COVID-19",
+        "Pesquisadores acompanham evolução das variantes do vírus",
+        "Governo anuncia novas medidas para enfrentamento da doença"
 
-]
+    ]
     
     for phrase in test_phrases:
         cleaned = clean_text(phrase)
