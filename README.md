@@ -9,7 +9,7 @@ Foi realizado o scraping das seguintes fontes no ano de 2020 filtrando por notí
 news_title: string, isReal: boolean
 
 ## Parametros do treinamento
-* 25% - Estudo
+* 25% - Testes
 * 75% - Treinamento
 
 ## Qualidade dos Dados
